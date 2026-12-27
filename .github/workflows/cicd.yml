@@ -1,0 +1,18 @@
+name: ToDo Application CICD
+
+on:
+  workflow_dispatch:
+
+jobs:
+  Build:
+    runs-on: ubuntu-latest
+    steps:
+      # Get repository code
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      # Build the docker images. 
+      # docker compose build only builds the Docker images defined in the Compose file. docker compose up --build builds the images if required and then creates and starts the corresponding containers.
+      - name: Build Docker images
+        run: docker compose build --pull
+        
