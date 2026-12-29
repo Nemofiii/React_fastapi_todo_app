@@ -11,21 +11,37 @@ export default function App() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
-  async function loadTodos() {
+  useEffect(() => {
+  let ignore = false;
+
+  async function fetchTodos() {
     try {
-      setError("");
-      const response = await axios.get(`${API_URL}/todos`);
-      setTodos(response.data);
-    } catch {
-      setError("Could not connect to the API. Make sure the FastAPI backend is running.");
+      const response = await fetch(`${API_URL}/todos`);
+
+      if (!response.ok) {
+        throw new Error("Failed to fetch todos");
+      }
+
+      const data = await response.json();
+
+      if (!ignore) {
+        setTodos(data);
+      }
+    } catch (error) {
+      console.error("Error loading todos:", error);
     } finally {
-      setLoading(false);
+      if (!ignore) {
+        setLoading(false);
+      }
     }
   }
 
-  useEffect(() => {
-    loadTodos();
-  }, []);
+  fetchTodos();
+
+  return () => {
+    ignore = true;
+  };
+}, []);
 
   async function addTodo(event) {
     event.preventDefault();
