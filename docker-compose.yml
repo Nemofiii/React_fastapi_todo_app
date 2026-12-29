@@ -1,15 +1,21 @@
 services:
   backend:
-    build: ./backend
-    container_name: todo-backend
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    # container_name: todo-backend
+    image: ${DOCKERHUB_USERNAME}/todo-backend:latest
     environment:
       DATABASE_URL: sqlite:////app/data/todos.db
     ports:
       - "8080:8080"
 
   frontend:
-    build: ./frontend
-    container_name: todo-frontend
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    # container_name: todo-frontend
+    image: ${DOCKERHUB_USERNAME}/todo-frontend:latest
     ports:
       - "3000:80"
     depends_on:

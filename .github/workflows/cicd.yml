@@ -2,6 +2,9 @@ name: ToDo Application CICD
 
 on:
   workflow_dispatch:
+  push:
+    branches:
+      - main
 
 jobs:
   Build:
@@ -28,3 +31,12 @@ jobs:
           push: true
           tags: ${{ vars.DOCKERHUB_USERNAME }}/todo-react-fastapi:latest
         
+      - name: Build Both Images
+        run: docker compose build --pull
+        env:
+          DOCKERHUB_USERNAME: ${{ vars.DOCKERHUB_USERNAME }}
+
+      - name: Push Both Images
+        run: docker compose push
+        env:
+          DOCKERHUB_USERNAME: ${{ vars.DOCKERHUB_USERNAME }}
