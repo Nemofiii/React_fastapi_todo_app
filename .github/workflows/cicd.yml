@@ -25,11 +25,12 @@ jobs:
           username: ${{ vars.DOCKERHUB_USERNAME }}
           password: ${{ secrets.DOCKERHUB_TOKEN }}
 
-      - name: Docker Build and Push
-        uses: docker/build-push-action@v7
-        with:
-          push: true
-          tags: ${{ vars.DOCKERHUB_USERNAME }}/todo-react-fastapi:latest
+      #This step is used to run the Dockerfiles directly present in the root directory instead of using docker-compose.yml file. But we have two Dockerfiles in the backend and frontend directories. So we will use docker compose build command to build both images.
+      # - name: Docker Build and Push
+      #   uses: docker/build-push-action@v7
+      #   with:
+      #     push: true
+      #     tags: ${{ vars.DOCKERHUB_USERNAME }}/todo-react-fastapi:latest
         
       - name: Build Both Images
         run: docker compose build --pull
